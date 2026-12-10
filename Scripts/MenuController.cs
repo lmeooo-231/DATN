@@ -15,7 +15,12 @@ public class MenuController : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current.tabKey.wasPressedThisFrame)
         {
+            if(!menuCanvas.activeSelf && PauseController.IsGamePaused)
+            {
+                return; // If the game is paused and the menu is not active, do nothing
+            }
             menuCanvas.SetActive(!menuCanvas.activeSelf);
+            PauseController.SetPause(menuCanvas.activeSelf);
         }
     }
 }

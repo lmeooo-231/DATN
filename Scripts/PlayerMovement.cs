@@ -18,6 +18,12 @@ public class PlayerMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (PauseController.IsGamePaused)
+        {
+            rb.linearVelocity = Vector2.zero; // Stop movement when the game is paused
+            animator.SetBool("isWalking", false); // Stop walking animation
+            return;
+        }
         rb.linearVelocity = moveInput * moveSpeed;
     }
     public void Move(InputAction.CallbackContext context)

@@ -25,6 +25,8 @@ public class MapTransation : MonoBehaviour
         {
             confiner.m_BoundingShape2D = mapBoundry;
             UpdatePlayerPosition(collision.gameObject);
+            MapController_Manual.Instance?.HighlightArea(mapBoundry.name);
+            MapController_Dynamic.Instance?.UpdateCurrentArea(mapBoundry.name);
         }
     }
     private void UpdatePlayerPosition(GameObject player)
