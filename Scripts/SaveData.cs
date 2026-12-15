@@ -9,10 +9,27 @@ public class SaveData
     public List<InventorySaveData> inventorySaveData; // array of inventory items, each with its own save data
     public List<InventorySaveData> hotbarSaveData;
     public List<ChestSaveData> chestSaveData; // array of chests, each with its own save data
+    public List<QuestProgress> questProgressData;
+    public List<string> handinQuestIDs;
+    
+    public int playerGold;
+    public List<ShopInstanceData> shopStates = new();
 }
 [System.Serializable]
 public class ChestSaveData
 {
     public string chestID;
     public bool isOpened;
+}
+[System.Serializable]
+public class ShopInstanceData
+{
+    public string shopID;
+    public List<shopItemData> stock = new();
+}
+[System.Serializable]
+public class shopItemData
+{
+    public int itemID;
+    public int quantity;
 }

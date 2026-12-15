@@ -7,12 +7,14 @@ public class MapTransation : MonoBehaviour
     CinemachineConfiner confiner;
     [SerializeField] Direction direction;
     [SerializeField] float transitionDistance = 2f;
+    [SerializeField] Transform teleportTargetPosition;
     enum Direction
     {
         Up,
         Down,
         Left,
-        Right
+        Right,
+        Teleport
     }
     private void Awake()
     {
@@ -31,6 +33,12 @@ public class MapTransation : MonoBehaviour
     }
     private void UpdatePlayerPosition(GameObject player)
     {
+        if(direction == Direction.Teleport)
+        {
+            player.transform.position = teleportTargetPosition.position;
+
+            return;
+        }
         Vector3 newPos = player.transform.position;
         switch (direction)
         {

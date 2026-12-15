@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 088ccb0abfeca2d4b816739734e7aecc, type: 3}
+  m_Name: OldManDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Old Man
+  npcPortrait: {fileID: 21300000, guid: 6ac5aeeaf10acba43954b097cf88a1a1, type: 3}
+  dialogueLines:
+  - Clemis!!!
+  - "Off to have some fun again, are you? It\u2019s truly wonderful to be young."
+  - Perhaps you are heading to the port city.
+  - In any case, it is mostly just merchants who pass through here.
+  - Ummm... I have some problems, can you help me?
+  - Thanks
+  - oh... ok...
+  - Good luck finding the potions!
+  - Thank you for the potions!
+  - Maybe i'll open a small shop here...
+  autoProgressLines: 01000000000000000100
+  endDialogueLines: 00000000000101010001
+  autProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSounds: {fileID: 8300000, guid: 72c54d09c0348cc489ec532106334a25, type: 3}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 4
+    choices:
+    - yes
+    - no
+    nextDialogueIndexes: 0500000006000000
+    giveQuest: 0100
+  - dialogueIndex: 4
+    choices:
+    - yes
+    - no
+    nextDialogueIndexes: 
+    giveQuest: 
+  questInProgressIndex: 7
+  questCompletedIndex: 8
+  quest: {fileID: 11400000, guid: 72bbe12ccfc75a14ba19471c7d6d5acc, type: 2}

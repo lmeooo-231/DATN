@@ -19,7 +19,7 @@ public class PlayerItemCollecter : MonoBehaviour
                 bool itemAdded = inventoryController.AddItem(collision.gameObject);
                 if (itemAdded)
                 {
-                    item.PickUp();
+                    item.ShowPopUp();
                     Destroy(collision.gameObject);
                 }
             }

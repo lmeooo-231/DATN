@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 088ccb0abfeca2d4b816739734e7aecc, type: 3}
+  m_Name: LucillaDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Lucilla
+  npcPortrait: {fileID: 1121504203922969936, guid: 6be3c85ab0eb2bd4290659f0ac807111, type: 3}
+  dialogueLines:
+  - "Clemis, make sure to get some rest. Don\u2019t spend all your time just training
+    like that."
+  autoProgressLines: 01
+  autProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSounds: {fileID: 0}
+  voicePitch: 1

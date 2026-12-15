@@ -8,6 +8,9 @@ public class SoundEffectManager : MonoBehaviour
     private static SoundEffectManager Instance;
 
     private static AudioSource audioSource;
+    private static AudioSource randomPitchAudiosource;
+    private static AudioSource voiceAudiosource;
+
     private static SoundEffectLibrary soundEffectLibrary;
     [SerializeField] private Slider sfxSlider;
 
@@ -16,7 +19,10 @@ public class SoundEffectManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            audioSource = GetComponent<AudioSource>();
+            AudioSource[] audioSources = GetComponents<AudioSource>();
+            audioSource = audioSources[0];
+            randomPitchAudiosource = audioSources[1];
+            voiceAudiosource = audioSources[2];
             soundEffectLibrary = GetComponent<SoundEffectLibrary>();
             //DontDestroyOnLoad(gameObject);
         }
@@ -26,17 +32,29 @@ public class SoundEffectManager : MonoBehaviour
         }
     }
 
-    public static void Play(string soundName)
+    public static void Play(string soundName, bool randomPitch = false)
     {
         if (soundEffectLibrary == null || audioSource == null) return;
         AudioClip audioClip = soundEffectLibrary.GetRandomClip(soundName);
         if (audioClip != null)
         {
-            audioSource.PlayOneShot(audioClip);
+            if (randomPitch)
+            {
+                randomPitchAudiosource.pitch = Random.Range(0.8f, 1.2f); // Adjust the pitch range as needed
+                randomPitchAudiosource.PlayOneShot(audioClip);
+            }
+            else
+            {
+                audioSource.PlayOneShot(audioClip);
+            }
         }
     }
-
-    // Start is called before the first frame update
+    public static void PlayVoice(AudioClip audioClip, float pitch = 1f)
+    {
+        if (voiceAudiosource == null || audioClip == null) return;
+        voiceAudiosource.pitch = pitch;
+        voiceAudiosource.PlayOneShot(audioClip);
+    }
     void Start()
     {
         sfxSlider.onValueChanged.AddListener(delegate { OnValueChanged(); });
@@ -45,6 +63,8 @@ public class SoundEffectManager : MonoBehaviour
     public static void SetVolume(float volume)
     {
         audioSource.volume = volume;
+        randomPitchAudiosource.volume = volume;
+        voiceAudiosource.volume = volume;
     }
 
     public void OnValueChanged()

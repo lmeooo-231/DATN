@@ -13,17 +13,23 @@ public class InteractionDetector : MonoBehaviour
         interactionIcon.SetActive(false);
     }
 
-    public void OnInteract(InputAction.CallbackContext context)
+        public void OnInteract(InputAction.CallbackContext context)
     {
         if (context.performed)
         {
-            interactableInRange?.Interact();
-            if (!interactableInRange.CanInteract())
+            // Kiểm tra an toàn chuẩn cho Unity Object thay vì dùng toán tử "?."
+            if (interactableInRange != null && (interactableInRange as Object) != null)
             {
-                interactionIcon.SetActive(false);
+                interactableInRange.Interact();
+            }
+            else
+            {
+                interactableInRange = null;
+                if (interactionIcon != null) interactionIcon.SetActive(false);
             }
         }
     }
+
 
     private void OnTriggerEnter2D(Collider2D collision)
     {

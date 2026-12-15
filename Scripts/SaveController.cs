@@ -9,6 +9,7 @@ public class SaveController : MonoBehaviour
     private InventoryController inventoryController;
     private HotbarController hotbarController;
     private Chest[] chests;
+    private ShopNPC[] shops; // track shops in scene
     void Start()
     {
         InitializeComponents();
@@ -20,6 +21,7 @@ public class SaveController : MonoBehaviour
         inventoryController = FindObjectOfType<InventoryController>();
         hotbarController = FindObjectOfType<HotbarController>();
         chests = FindObjectsOfType<Chest>();
+        shops = FindObjectsOfType<ShopNPC>();
     }
     // Update is called once per frame
     public void SaveGame()
@@ -30,9 +32,35 @@ public class SaveController : MonoBehaviour
         mapBoundary = FindObjectOfType<CinemachineConfiner>().m_BoundingShape2D.gameObject.name,
         inventorySaveData = inventoryController.GetInventoryItems(),
         hotbarSaveData = hotbarController.GetHotbarItems(),
-        chestSaveData = GetChestsState()
+        chestSaveData = GetChestsState(),
+        questProgressData = QuestController.Instance.activateQuests,
+        handinQuestIDs = QuestController.Instance.handinQuestIDs,
+        playerGold = CurrencyController.Instance.GetGold(),
+        shopStates = GetShopStates()
         };
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData));
+    }
+    private List<ShopInstanceData> GetShopStates()
+    {
+        List<ShopInstanceData> shopStates = new List<ShopInstanceData>();
+        foreach(var shop in shops)
+        {
+            ShopInstanceData shopData = new ShopInstanceData
+            {
+                shopID = shop.shopID,
+                stock = new List<shopItemData>()
+            };
+            foreach(var stockItem in shop.GetCurrentStock())
+            {
+                shopData.stock.Add(new shopItemData
+                {
+                    itemID = stockItem.itemID,
+                    quantity = stockItem.quantity
+                });
+            }
+            shopStates.Add(shopData);
+        }
+        return shopStates;
     }
     private List<ChestSaveData> GetChestsState()
     {
@@ -65,6 +93,12 @@ public class SaveController : MonoBehaviour
             MapController_Manual.Instance?.HighlightArea(saveData.mapBoundary); // Highlight the saved area on the map
             MapController_Dynamic.Instance?.GenerateMap(savedBoundary); // Regenerate the map with the saved area as current
             LoadChestsState(saveData.chestSaveData); // Load the state of the chests
+
+            LoadShopStates(saveData.shopStates);
+            CurrencyController.Instance.SetGold(saveData.playerGold);
+
+            QuestController.Instance.LoadQuestProgress(saveData.questProgressData);
+            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs;
         }
         else
         {
@@ -75,6 +109,32 @@ public class SaveController : MonoBehaviour
             MapController_Dynamic.Instance?.GenerateMap(); // Generate the initial map
         }
     }
+    private void LoadShopStates(List<ShopInstanceData> shopStates)
+    {
+        if (shopStates == null) return;
+
+        foreach(var shop in shops)
+        {
+            ShopInstanceData shopData = shopStates.FirstOrDefault(s => s.shopID == shop.shopID);
+
+            if(shopData != null)
+            {
+                List<ShopNPC.ShopStockItem> loadedStock = new List<ShopNPC.ShopStockItem>();
+
+                foreach (var itemData in shopData.stock)
+                {
+                    loadedStock.Add(new ShopNPC.ShopStockItem
+                    {
+                        itemID = itemData.itemID,
+                        quantity = itemData.quantity
+                    });
+                }
+
+                shop.SetStock(loadedStock);
+            }
+        }
+    }
+
     private void LoadChestsState(List<ChestSaveData> chestState)
     {
         if (chestState == null) return;

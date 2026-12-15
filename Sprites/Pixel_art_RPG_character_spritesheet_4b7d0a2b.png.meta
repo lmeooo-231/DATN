@@ -1,0 +1,535 @@
+fileFormatVersion: 2
+guid: 53f32717fe93feb4497be0f8101590b9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5894292106627987073
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_0
+  - first:
+      213: -2925956244036764049
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_1
+  - first:
+      213: 15023465336191004
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_2
+  - first:
+      213: 6694016417217022249
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_3
+  - first:
+      213: -8519646065970930963
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_4
+  - first:
+      213: -7835743812350980651
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_5
+  - first:
+      213: -5947740328216778350
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_6
+  - first:
+      213: 4368939434832273923
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_7
+  - first:
+      213: -2162014072391420884
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_8
+  - first:
+      213: 7443263298137698724
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_9
+  - first:
+      213: -5007764954244384236
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_10
+  - first:
+      213: 4754425082777856177
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_11
+  - first:
+      213: 712107908602737205
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_12
+  - first:
+      213: -811379475769841868
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_13
+  - first:
+      213: -7926274086751662928
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_14
+  - first:
+      213: 6629704681912889400
+    second: Pixel_art_RPG_character_spritesheet_4b7d0a2b_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 177
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_0
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 784
+        width: 128
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18633f1117bbcc150800000000000000
+      internalID: 5894292106627987073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_1
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 784
+        width: 129
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6e3ad56c4ae467d0800000000000000
+      internalID: -2925956244036764049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_2
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 784
+        width: 130
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c18b8aa13cf553000800000000000000
+      internalID: 15023465336191004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_3
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 784
+        width: 129
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9298adc077ce5ec50800000000000000
+      internalID: 6694016417217022249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_4
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 528
+        width: 130
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dea9fb1ca0324c980800000000000000
+      internalID: -8519646065970930963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_5
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 528
+        width: 130
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ddcad9a488d14390800000000000000
+      internalID: -7835743812350980651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_6
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 528
+        width: 130
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 299af581fa1657da0800000000000000
+      internalID: -5947740328216778350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_7
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 528
+        width: 130
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 302af52b44791ac30800000000000000
+      internalID: 4368939434832273923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_8
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 272
+        width: 112
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c24b6bfe7abfef1e0800000000000000
+      internalID: -2162014072391420884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_9
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 272
+        width: 113
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a133379888cb4760800000000000000
+      internalID: 7443263298137698724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_10
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 272
+        width: 112
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41afc9f6e48d08ab0800000000000000
+      internalID: -5007764954244384236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_11
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 272
+        width: 113
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b86e2a3c6c1bf140800000000000000
+      internalID: 4754425082777856177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_12
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 16
+        width: 112
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5323306be5ae1e900800000000000000
+      internalID: 712107908602737205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_13
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 16
+        width: 113
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43722b86aa66db4f0800000000000000
+      internalID: -811379475769841868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_14
+      rect:
+        serializedVersion: 2
+        x: 584
+        y: 16
+        width: 112
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc88ca96b7300290800000000000000
+      internalID: -7926274086751662928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pixel_art_RPG_character_spritesheet_4b7d0a2b_15
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 16
+        width: 113
+        height: 216
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83079235841710c50800000000000000
+      internalID: 6629704681912889400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3a2789350f5e49146821a3add3c33fc4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":16.0,"y":16.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_0: 5894292106627987073
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_1: -2925956244036764049
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_10: -5007764954244384236
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_11: 4754425082777856177
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_12: 712107908602737205
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_13: -811379475769841868
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_14: -7926274086751662928
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_15: 6629704681912889400
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_2: 15023465336191004
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_3: 6694016417217022249
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_4: -8519646065970930963
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_5: -7835743812350980651
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_6: -5947740328216778350
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_7: 4368939434832273923
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_8: -2162014072391420884
+      Pixel_art_RPG_character_spritesheet_4b7d0a2b_9: 7443263298137698724
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
