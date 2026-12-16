@@ -2,6 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+public enum ItemType { Misc, Weapon, Armor, Consumable }
+
+
 public class Item : MonoBehaviour
 {
     public int ID;
@@ -13,6 +16,7 @@ public class Item : MonoBehaviour
     public int buyPrice = 10; //buy from shop
     [Range(0, 1)]
     public float sellPriceMultiplier = 0.5f; //sell for 50% buy price
+    
     private void Awake()
     {
         quantityText = GetComponentInChildren<TMP_Text>();
@@ -62,4 +66,9 @@ public class Item : MonoBehaviour
             ItemPickupUIController.Instance.ShowItemPickup(Name, itemIcon);
         }
     }
+    [Header("Equipment & Usage")]
+    public ItemType itemType = ItemType.Misc;
+    public int bonusAttack = 0;
+    public int bonusMaxHP = 0;
+    public int healAmount = 0;
 }

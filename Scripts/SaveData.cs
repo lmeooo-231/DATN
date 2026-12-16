@@ -14,6 +14,10 @@ public class SaveData
     
     public int playerGold;
     public List<ShopInstanceData> shopStates = new();
+    public int currentHP = -1;
+    public int currentChaos = 0;
+    public int equippedWeaponID = -1;
+    public int equippedArmorID = -1;
 }
 [System.Serializable]
 public class ChestSaveData

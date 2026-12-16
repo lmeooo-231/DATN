@@ -49,6 +49,22 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
             if(dropSlot.currentItem != null)
             {
                 Item draggedItem = GetComponent<Item>();
+                // Chặn không cho kéo thả sai loại đồ vào ô Vũ khí / Giáp
+                if (EquipmentController.Instance != null)
+                {
+                    if (dropSlot == EquipmentController.Instance.weaponSlot && draggedItem.itemType != ItemType.Weapon)
+                    {
+                        transform.SetParent(originalParent);
+                        GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                        return;
+                    }
+                    if (dropSlot == EquipmentController.Instance.armorSlot && draggedItem.itemType != ItemType.Armor)
+                    {
+                        transform.SetParent(originalParent);
+                        GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
+                        return;
+                    }
+                }
                 Item targetItem = dropSlot.currentItem.GetComponent<Item>();
 
                 if(draggedItem.ID == targetItem.ID)
@@ -141,6 +157,45 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         {
             SplitStack();
         }
+        // Nhấp đúp chuột trái để Mặc / Tháo trang bị hoặc Uống thuốc (tránh trùng nút Split chuột phải)
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.clickCount != 2) return;
+
+        Item item = GetComponent<Item>();
+        Slot currentSlot = GetComponentInParent<Slot>();
+        if (item == null || currentSlot == null) return;
+
+        // 1. Nếu đang nằm trong ô Trang bị -> Nhấp đúp chuột trái để THÁO về túi đồ
+        if (EquipmentController.Instance != null &&
+           (currentSlot == EquipmentController.Instance.weaponSlot || currentSlot == EquipmentController.Instance.armorSlot))
+        {
+            EquipmentController.Instance.Unequip(currentSlot);
+            return;
+        }
+
+        // 2. Nếu là Vũ khí hoặc Giáp trong túi -> Nhấp đúp chuột trái để MẶC lên người
+        if (item.itemType == ItemType.Weapon || item.itemType == ItemType.Armor)
+        {
+            EquipmentController.Instance?.EquipFromInventory(item, currentSlot);
+            SoundEffectManager.Play("Equip");
+            return;
+        }
+
+        // 3. Nếu là Thuốc hồi máu -> Nhấp đúp chuột trái để UỐNG hồi HP
+        if (item.itemType == ItemType.Consumable && item.healAmount > 0)
+        {
+            if (PlayerStats.Instance != null && PlayerStats.Instance.currentHP < PlayerStats.Instance.maxHP)
+            {
+                PlayerStats.Instance.Heal(item.healAmount);
+                SoundEffectManager.Play("Drink");
+                item.RemoveFromStack(1);
+                if (item.quantity <= 0)
+                {
+                    Destroy(gameObject);
+                    currentSlot.currentItem = null;
+                }
+                InventoryController.Instance?.RebuildItemCounts();
+            }
+        }
     }
     private void SplitStack()
     {
@@ -171,6 +226,7 @@ public class ItemDragHandler : MonoBehaviour, IDragHandler, IBeginDragHandler, I
         item.AddToStack(splitAmount);
         Destroy(newItem);
     }
+    
 }
 
     

@@ -36,7 +36,11 @@ public class SaveController : MonoBehaviour
         questProgressData = QuestController.Instance.activateQuests,
         handinQuestIDs = QuestController.Instance.handinQuestIDs,
         playerGold = CurrencyController.Instance.GetGold(),
-        shopStates = GetShopStates()
+        shopStates = GetShopStates(),
+        currentHP = PlayerStats.Instance != null ? PlayerStats.Instance.currentHP : -1,
+        currentChaos = PlayerStats.Instance != null ? PlayerStats.Instance.currentChaos : 0,
+        equippedWeaponID = EquipmentController.Instance != null ? EquipmentController.Instance.GetEquippedItemID(EquipmentController.Instance.weaponSlot) : -1,
+        equippedArmorID = EquipmentController.Instance != null ? EquipmentController.Instance.GetEquippedItemID(EquipmentController.Instance.armorSlot) : -1
         };
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData));
     }
@@ -99,16 +103,32 @@ public class SaveController : MonoBehaviour
 
             QuestController.Instance.LoadQuestProgress(saveData.questProgressData);
             QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs;
+            // Khôi phục Trang bị trước để tính đúng MaxHP và ATK
+            if (EquipmentController.Instance != null)
+            {
+                EquipmentController.Instance.LoadEquippedItems(saveData.equippedWeaponID, saveData.equippedArmorID);
+            }
+
+            // Khôi phục HP hiện tại và độ Hỗn Loạn (Chaos)
+            if (PlayerStats.Instance != null)
+            {
+                if (saveData.currentHP >= 0)
+                {
+                    PlayerStats.Instance.currentHP = Mathf.Min(saveData.currentHP, PlayerStats.Instance.maxHP);
+                }
+                PlayerStats.Instance.currentChaos = saveData.currentChaos;
+                PlayerStats.Instance.UpdateUI();
+            }
+            }
+            else
+            {
+                SaveGame(); // If no save file exists, create one with the current state
+                inventoryController.SetInventoryItems(new List<InventorySaveData>()); // Initialize inventory with empty list
+                hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Initialize hotbar with empty list
+                MapController_Manual.Instance?.HighlightArea(FindObjectOfType<CinemachineConfiner>().m_BoundingShape2D.gameObject.name); // Highlight the current area on the map
+                MapController_Dynamic.Instance?.GenerateMap(); // Generate the initial map
+            }
         }
-        else
-        {
-            SaveGame(); // If no save file exists, create one with the current state
-            inventoryController.SetInventoryItems(new List<InventorySaveData>()); // Initialize inventory with empty list
-            hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Initialize hotbar with empty list
-            MapController_Manual.Instance?.HighlightArea(FindObjectOfType<CinemachineConfiner>().m_BoundingShape2D.gameObject.name); // Highlight the current area on the map
-            MapController_Dynamic.Instance?.GenerateMap(); // Generate the initial map
-        }
-    }
     private void LoadShopStates(List<ShopInstanceData> shopStates)
     {
         if (shopStates == null) return;

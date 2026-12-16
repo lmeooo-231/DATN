@@ -51,18 +51,20 @@ public class InventoryController : MonoBehaviour
         if (itemToAdd == null) return false;
 
         //check if we have this item type in inventory
-        foreach (Transform slotTransform in inventoryPanel.transform)
+        if (itemToAdd.itemType != ItemType.Weapon && itemToAdd.itemType != ItemType.Armor)
         {
-            Slot slot = slotTransform.GetComponent<Slot>();
-            if (slot != null && slot.currentItem != null)
+            foreach (Transform slotTransform in inventoryPanel.transform)
             {
-                Item slotItem = slot.currentItem.GetComponent<Item>();
-                if(slotItem != null && slotItem.ID == itemToAdd.ID)
+                Slot slot = slotTransform.GetComponent<Slot>();
+                if (slot != null && slot.currentItem != null)
                 {
-                    //save item, stack them
-                    slotItem.AddToStack();
-                    RebuildItemCounts();
-                    return true;
+                    Item item = slot.currentItem.GetComponent<Item>();
+                    if (item != null && item.ID == itemToAdd.ID)
+                    {
+                        item.AddToStack();
+                        RebuildItemCounts();
+                        return true;
+                    }
                 }
             }
         }

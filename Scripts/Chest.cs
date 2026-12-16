@@ -18,6 +18,7 @@ public class Chest : MonoBehaviour, IInteractable
 
     public void Interact()
     {
+        if (!CanInteract()) return;
         if(CanInteract())
         {
             //open
