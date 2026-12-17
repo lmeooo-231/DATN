@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_SpriteLibraryAsset
       value: 
       objectReference: {fileID: 7108339969198208228, guid: 5ff443799851bbb489d689c9c7ec9837, type: 3}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: maxHP
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: enemyID
+      value: Axolot
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: attackDamage
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1851887864593278064, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: m_Sprite
       value: 

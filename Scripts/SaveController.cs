@@ -3,58 +3,113 @@ using UnityEngine;
 using System.IO;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.SceneManagement;
+
 public class SaveController : MonoBehaviour
 {
     private string saveLocation;
     private InventoryController inventoryController;
     private HotbarController hotbarController;
     private Chest[] chests;
-    private ShopNPC[] shops; // track shops in scene
+    private ShopNPC[] shops;
+
     void Start()
     {
         InitializeComponents();
-        LoadGame(); // Load the game state when the game starts
+        LoadGame();
     }
+
     private void InitializeComponents()
     {
         saveLocation = Path.Combine(Application.persistentDataPath, "saveData.json");
-        inventoryController = FindObjectOfType<InventoryController>();
-        hotbarController = FindObjectOfType<HotbarController>();
-        chests = FindObjectsOfType<Chest>();
-        shops = FindObjectsOfType<ShopNPC>();
+        inventoryController = FindAnyObjectByType<InventoryController>();
+        hotbarController = FindAnyObjectByType<HotbarController>();
+        chests = FindObjectsByType<Chest>(FindObjectsSortMode.None);
+        shops = FindObjectsByType<ShopNPC>(FindObjectsSortMode.None);
     }
-    // Update is called once per frame
+
     public void SaveGame()
     {
+        InitializeComponents();
+
+        var confiner = FindAnyObjectByType<CinemachineConfiner>();
+        string boundaryName = (confiner != null && confiner.m_BoundingShape2D != null)
+            ? confiner.m_BoundingShape2D.gameObject.name
+            : "";
+
+        SaveData existingData = File.Exists(saveLocation)
+            ? JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation))
+            : null;
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+
         SaveData saveData = new SaveData
         {
-        playerPosition = GameObject.FindGameObjectWithTag("Player").transform.position,
-        mapBoundary = FindObjectOfType<CinemachineConfiner>().m_BoundingShape2D.gameObject.name,
-        inventorySaveData = inventoryController.GetInventoryItems(),
-        hotbarSaveData = hotbarController.GetHotbarItems(),
-        chestSaveData = GetChestsState(),
-        questProgressData = QuestController.Instance.activateQuests,
-        handinQuestIDs = QuestController.Instance.handinQuestIDs,
-        playerGold = CurrencyController.Instance.GetGold(),
-        shopStates = GetShopStates(),
-        currentHP = PlayerStats.Instance != null ? PlayerStats.Instance.currentHP : -1,
-        currentChaos = PlayerStats.Instance != null ? PlayerStats.Instance.currentChaos : 0,
-        equippedWeaponID = EquipmentController.Instance != null ? EquipmentController.Instance.GetEquippedItemID(EquipmentController.Instance.weaponSlot) : -1,
-        equippedArmorID = EquipmentController.Instance != null ? EquipmentController.Instance.GetEquippedItemID(EquipmentController.Instance.armorSlot) : -1
+            currentSceneName = SceneManager.GetActiveScene().name,
+            playerPosition = player != null ? player.transform.position : Vector3.zero,
+            mapBoundary = boundaryName,
+            inventorySaveData = inventoryController != null ? inventoryController.GetInventoryItems() : new List<InventorySaveData>(),
+            hotbarSaveData = hotbarController != null ? hotbarController.GetHotbarItems() : new List<InventorySaveData>(),
+            chestSaveData = MergeChestsState(existingData?.chestSaveData),
+            questProgressData = QuestController.Instance != null ? QuestController.Instance.activateQuests : new List<QuestProgress>(),
+            handinQuestIDs = QuestController.Instance != null ? QuestController.Instance.handinQuestIDs : new List<string>(),
+            playerGold = CurrencyController.Instance != null ? CurrencyController.Instance.GetGold() : 0,
+            shopStates = MergeShopStates(existingData?.shopStates),
+            currentHP = PlayerStats.Instance != null ? PlayerStats.Instance.currentHP : -1,
+            currentChaos = PlayerStats.Instance != null ? PlayerStats.Instance.currentChaos : 0,
+            equippedWeaponID = EquipmentController.Instance != null ? EquipmentController.Instance.GetEquippedItemID(EquipmentController.Instance.weaponSlot) : -1,
+            equippedArmorID = EquipmentController.Instance != null ? EquipmentController.Instance.GetEquippedItemID(EquipmentController.Instance.armorSlot) : -1
         };
+
         File.WriteAllText(saveLocation, JsonUtility.ToJson(saveData));
+        Debug.Log($"[SAVE OK] Scene: {saveData.currentSceneName} | Gold: {saveData.playerGold} | HP: {saveData.currentHP}");
     }
+
+    private List<ChestSaveData> MergeChestsState(List<ChestSaveData> oldStates)
+    {
+        Dictionary<string, bool> chestDict = new Dictionary<string, bool>();
+        if (oldStates != null)
+        {
+            foreach (var c in oldStates) chestDict[c.chestID] = c.isOpened;
+        }
+        foreach (Chest chest in chests)
+        {
+            chestDict[chest.ChestID] = chest.IsOpened;
+        }
+
+        List<ChestSaveData> merged = new List<ChestSaveData>();
+        foreach (var kvp in chestDict)
+        {
+            merged.Add(new ChestSaveData { chestID = kvp.Key, isOpened = kvp.Value });
+        }
+        return merged;
+    }
+
+    private List<ShopInstanceData> MergeShopStates(List<ShopInstanceData> oldStates)
+    {
+        Dictionary<string, ShopInstanceData> shopDict = new Dictionary<string, ShopInstanceData>();
+        if (oldStates != null)
+        {
+            foreach (var s in oldStates) shopDict[s.shopID] = s;
+        }
+        foreach (var currentShop in GetShopStates())
+        {
+            shopDict[currentShop.shopID] = currentShop;
+        }
+        return shopDict.Values.ToList();
+    }
+
     private List<ShopInstanceData> GetShopStates()
     {
         List<ShopInstanceData> shopStates = new List<ShopInstanceData>();
-        foreach(var shop in shops)
+        foreach (var shop in shops)
         {
             ShopInstanceData shopData = new ShopInstanceData
             {
                 shopID = shop.shopID,
                 stock = new List<shopItemData>()
             };
-            foreach(var stockItem in shop.GetCurrentStock())
+            foreach (var stockItem in shop.GetCurrentStock())
             {
                 shopData.stock.Add(new shopItemData
                 {
@@ -66,81 +121,143 @@ public class SaveController : MonoBehaviour
         }
         return shopStates;
     }
-    private List<ChestSaveData> GetChestsState()
-    {
-        List<ChestSaveData> chestStates = new List<ChestSaveData>();
-        foreach (Chest chest in chests)
-        {
-            ChestSaveData chestSaveData = new ChestSaveData
-            {
-                chestID = chest.ChestID,
-                isOpened = chest.IsOpened
-            };
-            chestStates.Add(chestSaveData);
-        }
-        return chestStates;
-    }
+
     public void LoadGame()
     {
         if (File.Exists(saveLocation))
         {
             SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
 
-            GameObject.FindGameObjectWithTag("Player").transform.position = saveData.playerPosition;
-
-            PolygonCollider2D savedBoundary = GameObject.Find(saveData.mapBoundary)?.GetComponent<PolygonCollider2D>();
-            FindAnyObjectByType<CinemachineConfiner>().m_BoundingShape2D = savedBoundary;
-
-            inventoryController.SetInventoryItems(saveData.inventorySaveData);
-            hotbarController.SetHotbarItems(saveData.hotbarSaveData);
-
-            MapController_Manual.Instance?.HighlightArea(saveData.mapBoundary); // Highlight the saved area on the map
-            MapController_Dynamic.Instance?.GenerateMap(savedBoundary); // Regenerate the map with the saved area as current
-            LoadChestsState(saveData.chestSaveData); // Load the state of the chests
-
-            LoadShopStates(saveData.shopStates);
-            CurrencyController.Instance.SetGold(saveData.playerGold);
-
-            QuestController.Instance.LoadQuestProgress(saveData.questProgressData);
-            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs;
-            // Khôi phục Trang bị trước để tính đúng MaxHP và ATK
-            if (EquipmentController.Instance != null)
+            if (!string.IsNullOrEmpty(saveData.currentSceneName) &&
+                saveData.currentSceneName != SceneManager.GetActiveScene().name)
             {
-                EquipmentController.Instance.LoadEquippedItems(saveData.equippedWeaponID, saveData.equippedArmorID);
+                SceneManager.sceneLoaded += OnSavedSceneLoaded;
+                SceneManager.LoadScene(saveData.currentSceneName);
+                return;
             }
 
-            // Khôi phục HP hiện tại và độ Hỗn Loạn (Chaos)
-            if (PlayerStats.Instance != null)
-            {
-                if (saveData.currentHP >= 0)
-                {
-                    PlayerStats.Instance.currentHP = Mathf.Min(saveData.currentHP, PlayerStats.Instance.maxHP);
-                }
-                PlayerStats.Instance.currentChaos = saveData.currentChaos;
-                PlayerStats.Instance.UpdateUI();
-            }
-            }
-            else
-            {
-                SaveGame(); // If no save file exists, create one with the current state
-                inventoryController.SetInventoryItems(new List<InventorySaveData>()); // Initialize inventory with empty list
-                hotbarController.SetHotbarItems(new List<InventorySaveData>()); // Initialize hotbar with empty list
-                MapController_Manual.Instance?.HighlightArea(FindObjectOfType<CinemachineConfiner>().m_BoundingShape2D.gameObject.name); // Highlight the current area on the map
-                MapController_Dynamic.Instance?.GenerateMap(); // Generate the initial map
-            }
+            ApplyLoadedData(saveData);
         }
-    private void LoadShopStates(List<ShopInstanceData> shopStates)
+                else
+        {
+            // 1. Tạo các ô Slot trống trên giao diện Túi đồ & Hotbar
+            inventoryController.SetInventoryItems(new List<InventorySaveData>());
+            hotbarController.SetHotbarItems(new List<InventorySaveData>());
+
+            // 2. Đặt sẵn tọa độ khởi đầu ở DreamWorld (thay 0f, 0f bằng tọa độ bạn muốn)
+            Vector2 dreamStartPos = new Vector2(0f, 0f);
+            GameObject player = GameObject.FindGameObjectWithTag("Player");
+            if (player != null) player.transform.position = dreamStartPos;
+
+            // 3. Lưu lại file save đầu tiên với điểm xuất phát là DreamWorld
+            SaveGame();
+            SaveData initialData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
+            initialData.currentSceneName = "DreamWorld";
+            initialData.playerPosition = dreamStartPos;
+            File.WriteAllText(saveLocation, JsonUtility.ToJson(initialData));
+
+            // 4. Tự động chuyển thẳng sang DreamWorld ngay lập tức
+            SceneSpawnManager.NextSpawnPosition = dreamStartPos;
+            SceneSpawnManager.HasPendingSpawn = true;
+            SceneManager.sceneLoaded += OnSavedSceneLoaded;
+            SceneManager.LoadScene("DreamWorld");
+        }
+
+    }
+
+    private void OnSavedSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        SceneManager.sceneLoaded -= OnSavedSceneLoaded;
+        StartCoroutine(ApplyDataNextFrame());
+    }
+
+    private System.Collections.IEnumerator ApplyDataNextFrame()
+    {
+        yield return null;
+        if (File.Exists(saveLocation))
+        {
+            InitializeComponents();
+            SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveLocation));
+            ApplyLoadedData(saveData);
+        }
+    }
+
+    private void ApplyLoadedData(SaveData saveData)
+    {
+        chests = FindObjectsByType<Chest>(FindObjectsSortMode.None);
+        shops = FindObjectsByType<ShopNPC>(FindObjectsSortMode.None);
+
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        if (player != null)
+        {
+            player.transform.position = saveData.playerPosition;
+            var playerInput = player.GetComponent<UnityEngine.InputSystem.PlayerInput>();
+            if (playerInput != null) playerInput.ActivateInput();
+        }
+
+        if (inventoryController != null) inventoryController.SetInventoryItems(saveData.inventorySaveData);
+        if (hotbarController != null) hotbarController.SetHotbarItems(saveData.hotbarSaveData);
+
+        LoadChestsState(saveData.chestSaveData);
+        LoadShopStates(saveData.shopStates);
+
+        if (CurrencyController.Instance != null)
+        {
+            CurrencyController.Instance.SetGold(saveData.playerGold);
+        }
+
+        if (EquipmentController.Instance != null)
+        {
+            EquipmentController.Instance.LoadEquippedItems(saveData.equippedWeaponID, saveData.equippedArmorID);
+        }
+
+        if (PlayerStats.Instance != null)
+        {
+            if (saveData.currentHP >= 0)
+            {
+                PlayerStats.Instance.currentHP = Mathf.Min(saveData.currentHP, PlayerStats.Instance.maxHP);
+            }
+            PlayerStats.Instance.currentChaos = saveData.currentChaos;
+            PlayerStats.Instance.UpdateUI();
+        }
+
+        // Lọc an toàn các Quest bị null ScriptableObject sau khi khởi động lại Unity
+        if (QuestController.Instance != null)
+        {
+            List<QuestProgress> validQuests = saveData.questProgressData != null
+                ? saveData.questProgressData.Where(q => q != null && q.quest != null).ToList()
+                : new List<QuestProgress>();
+
+            QuestController.Instance.LoadQuestProgress(validQuests);
+            QuestController.Instance.handinQuestIDs = saveData.handinQuestIDs ?? new List<string>();
+        }
+
+        // Cập nhật Camera Confiner và Minimap
+        PolygonCollider2D savedBoundary = !string.IsNullOrEmpty(saveData.mapBoundary)
+            ? GameObject.Find(saveData.mapBoundary)?.GetComponent<PolygonCollider2D>()
+            : null;
+
+        var confiner = FindAnyObjectByType<CinemachineConfiner>();
+        if (confiner != null && savedBoundary != null)
+        {
+            confiner.m_BoundingShape2D = savedBoundary;
+            confiner.InvalidatePathCache();
+        }
+
+        MapController_Manual.Instance?.HighlightArea(saveData.mapBoundary);
+        MapController_Dynamic.Instance?.RefreshMapForNewScene(savedBoundary);
+        PauseController.SetPause(false);
+    }
+
+        private void LoadShopStates(List<ShopInstanceData> shopStates)
     {
         if (shopStates == null) return;
-
-        foreach(var shop in shops)
+        foreach (var shop in shops)
         {
             ShopInstanceData shopData = shopStates.FirstOrDefault(s => s.shopID == shop.shopID);
-
-            if(shopData != null)
+            if (shopData != null)
             {
                 List<ShopNPC.ShopStockItem> loadedStock = new List<ShopNPC.ShopStockItem>();
-
                 foreach (var itemData in shopData.stock)
                 {
                     loadedStock.Add(new ShopNPC.ShopStockItem
@@ -149,7 +266,6 @@ public class SaveController : MonoBehaviour
                         quantity = itemData.quantity
                     });
                 }
-
                 shop.SetStock(loadedStock);
             }
         }

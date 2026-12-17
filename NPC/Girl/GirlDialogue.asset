@@ -18,8 +18,13 @@ MonoBehaviour:
   - Hi there!
   - Sorry, i'm in a rush!
   - Gotta go!
-  autoProgressLines: 010101
+  autoProgressLines: 010000
+  endDialogueLines: 000001
   autProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSounds: {fileID: 8300000, guid: e07d6cb4619571a4f93b18fb3a402bd6, type: 3}
   voicePitch: 1
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}

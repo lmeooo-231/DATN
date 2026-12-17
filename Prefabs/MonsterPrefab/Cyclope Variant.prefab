@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: enemyID
-      value: 002_Cyclope
+      value: Cyclope
       objectReference: {fileID: 0}
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: moveSpeed
@@ -38,10 +38,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: attackDamage
-      value: 2
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: isDreamEnemy
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: chaosChangeOnDeath
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1851887864593278064, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}

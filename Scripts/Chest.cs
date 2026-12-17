@@ -7,10 +7,14 @@ public class Chest : MonoBehaviour, IInteractable
     public GameObject itemPrefab; // The item to spawn when the chest is opened
     public Sprite openedSprite; // The sprite to display when the chest is opened
     
-    void Awake()
+    private void Awake()
     {
-        ChestID ??= GlobalHelper.GenerateUniqueID(gameObject);
+        if (string.IsNullOrEmpty(ChestID))
+        {
+            ChestID = GlobalHelper.GenerateUniqueID(gameObject);
+        }
     }
+
     public bool CanInteract()
     {
         return !IsOpened; // The chest can be interacted with if it is not opened
@@ -42,7 +46,7 @@ public class Chest : MonoBehaviour, IInteractable
     public void SetOpened(bool opened)
     {
         IsOpened = opened;
-        if (IsOpened)
+        if (IsOpened && openedSprite != null)
         {
             // Change the chest's sprite to the opened sprite
             GetComponent<SpriteRenderer>().sprite = openedSprite;

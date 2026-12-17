@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.25}
   m_AnchorMax: {x: 1, y: 0.75}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -7.5, y: 0}
+  m_SizeDelta: {x: -15, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &542901175349624877
 CanvasRenderer:
@@ -255,7 +255,7 @@ MonoBehaviour:
   maxHP: 30
   attackDamage: 5
   moveSpeed: 2
-  chaseRange: 5
+  chaseRange: 10
   attackRange: 1
   attackCooldown: 1.2
   chaosChangeOnDeath: 10

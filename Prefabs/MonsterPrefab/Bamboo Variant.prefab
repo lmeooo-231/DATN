@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: maxHP
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: enemyID
+      value: Bamboo
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: attackDamage
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: dropTable.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -19,7 +31,7 @@ PrefabInstance:
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: dropTable.Array.data[0].itemPrefab
       value: 
-      objectReference: {fileID: 5275072968354169084, guid: a4ee8cbb88ed6c4458cefe29f708f88e, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 1851887864593278064, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: m_Sprite
       value: 

@@ -37,10 +37,19 @@ public class PlayerCombat : MonoBehaviour
         Vector2 faceDir = Vector2.down;
         if (animator != null)
         {
-            float lastX = animator.GetFloat("LastInputX");
-            float lastY = animator.GetFloat("LastInputY");
-            Vector2 dir = new Vector2(lastX, lastY);
-            if (dir.sqrMagnitude > 0.01f) faceDir = dir.normalized;
+            // Ưu tiên lấy hướng đang di chuyển (InputX, InputY)
+            Vector2 moveDir = new Vector2(animator.GetFloat("InputX"), animator.GetFloat("InputY"));
+            
+            if (moveDir.sqrMagnitude > 0.01f)
+            {
+                faceDir = moveDir.normalized;
+            }
+            else
+            {
+                // Nếu đang đứng yên thì mới lấy hướng nhìn cuối cùng (LastInputX, LastInputY)
+                Vector2 lastDir = new Vector2(animator.GetFloat("LastInputX"), animator.GetFloat("LastInputY"));
+                if (lastDir.sqrMagnitude > 0.01f) faceDir = lastDir.normalized;
+            }
         }
 
         Vector2 attackPoint = (Vector2)transform.position + faceDir * (attackRange * 0.6f);

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 088ccb0abfeca2d4b816739734e7aecc, type: 3}
+  m_Name: concaDialogue
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: conca
+  npcPortrait: {fileID: -7527145504033472756, guid: 86fa950f56fc8fd4e946732a2f5080dc, type: 3}
+  dialogueLines:
+  - oh?
+  - So, You finally dare to come before me?
+  - I won't waste my breath. All you have to do is decide.
+  - Well then! You may now tread deeper into the dream. A spark of Mana is yours
+    to command as well.
+  - Haha
+  - '?'
+  - Haha
+  autoProgressLines: 01000000000000
+  endDialogueLines: 00000001010101
+  autProgressDelay: 1.5
+  typingSpeed: 0.05
+  voiceSounds: {fileID: 0}
+  voicePitch: 1
+  choices:
+  - dialogueIndex: 1
+    choices:
+    - ...
+    nextDialogueIndexes: 02000000
+    giveQuest: 00
+  - dialogueIndex: 2
+    choices:
+    - I'll do it...
+    - ...
+    nextDialogueIndexes: 0300000004000000
+    giveQuest: 0100
+  questInProgressIndex: 5
+  questCompletedIndex: 6
+  quest: {fileID: 11400000, guid: 45bcd38e630e36d49abec70aed194533, type: 2}

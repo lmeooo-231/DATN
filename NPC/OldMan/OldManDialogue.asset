@@ -38,12 +38,6 @@ MonoBehaviour:
     - no
     nextDialogueIndexes: 0500000006000000
     giveQuest: 0100
-  - dialogueIndex: 4
-    choices:
-    - yes
-    - no
-    nextDialogueIndexes: 
-    giveQuest: 
   questInProgressIndex: 7
   questCompletedIndex: 8
   quest: {fileID: 11400000, guid: 72bbe12ccfc75a14ba19471c7d6d5acc, type: 2}

@@ -18,6 +18,7 @@ public class SaveData
     public int currentChaos = 0;
     public int equippedWeaponID = -1;
     public int equippedArmorID = -1;
+    public string currentSceneName;
 }
 [System.Serializable]
 public class ChestSaveData
