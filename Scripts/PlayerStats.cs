@@ -87,15 +87,8 @@ public class PlayerStats : MonoBehaviour
 
         if (currentChaos >= maxChaos)
         {
-            TriggerBadEnding();
+            EndingController.Instance?.TriggerBadEnding();
         }
-    }
-
-    private void TriggerBadEnding()
-    {
-        Debug.Log("Độ hỗn loạn đạt tối đa -> BAD ENDING!");
-        PauseController.SetPause(true);
-        if (badEndingPanel != null) badEndingPanel.SetActive(true);
     }
 
     public void UpdateUI()

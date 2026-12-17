@@ -15,9 +15,14 @@ MonoBehaviour:
   npcName: Nam
   npcPortrait: {fileID: -950517005386060055, guid: 6d34a90c43eb2144ab36369a84d06e74, type: 3}
   dialogueLines:
-  - Hi, I'm Nam
+  - "You\u2019ve practiced enough."
   autoProgressLines: 01
+  endDialogueLines: 01
   autProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSounds: {fileID: 0}
   voicePitch: 1
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}

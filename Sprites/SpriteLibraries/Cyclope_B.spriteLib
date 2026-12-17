@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e6fedc2472449cead18ef23b5cb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrarySourceAsset
+  m_Library:
+  - m_Name: Idle
+    m_Hash: 1008081451
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Walk_0
+      m_Hash: 714332764
+      m_Sprite: {fileID: -415444465, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -415444465, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_1
+      m_Hash: 496298698
+      m_Sprite: {fileID: -1208574859, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1208574859, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_2
+      m_Hash: 77446000
+      m_Sprite: {fileID: 1207953120, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1207953120, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_3
+      m_Hash: 865766374
+      m_Sprite: {fileID: -1775193281, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1775193281, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 4
+  - m_Name: Walk
+    m_Hash: 765711723
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: Walk_0
+      m_Hash: 714332764
+      m_Sprite: {fileID: -415444465, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -415444465, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_1
+      m_Hash: 496298698
+      m_Sprite: {fileID: -1208574859, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1208574859, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_2
+      m_Hash: 77446000
+      m_Sprite: {fileID: 1207953120, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1207953120, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_3
+      m_Hash: 865766374
+      m_Sprite: {fileID: -1775193281, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1775193281, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_4
+      m_Hash: 771628613
+      m_Sprite: {fileID: -1846406783, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1846406783, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_5
+      m_Hash: 452538067
+      m_Sprite: {fileID: 2010764352, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 2010764352, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_6
+      m_Hash: 66092905
+      m_Sprite: {fileID: 287827072, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 287827072, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_7
+      m_Hash: 888623103
+      m_Sprite: {fileID: -756432600, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -756432600, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_8
+      m_Hash: 608719470
+      m_Sprite: {fileID: 755741039, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 755741039, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_9
+      m_Hash: 323969784
+      m_Sprite: {fileID: -1560472407, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1560472407, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_10
+      m_Hash: 255287397
+      m_Sprite: {fileID: 743930043, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 743930043, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_11
+      m_Hash: 942690547
+      m_Sprite: {fileID: 779347073, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 779347073, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_12
+      m_Hash: 557384009
+      m_Sprite: {fileID: 1791444890, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1791444890, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_13
+      m_Hash: 373174751
+      m_Sprite: {fileID: 417562673, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 417562673, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_14
+      m_Hash: 140158076
+      m_Sprite: {fileID: -1569097964, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1569097964, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    - m_Name: Walk_15
+      m_Hash: 1063097578
+      m_Sprite: {fileID: 480333632, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 480333632, guid: 44c98e43ae1f63f42bee40a2c7d0e65e, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 16
+  m_PrimaryLibraryGUID: 
+  m_ModificationHash: 639331373959222274
+  m_Version: 1

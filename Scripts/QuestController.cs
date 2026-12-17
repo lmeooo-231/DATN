@@ -72,6 +72,7 @@ public class QuestController : MonoBehaviour
         if(quest != null)
         {
             handinQuestIDs.Add(questID);
+            EndingController.Instance?.CheckQuestEnding(questID);
             activateQuests.Remove(quest);
             questUI.UpdateQuestUI();
         }

@@ -21,7 +21,12 @@ MonoBehaviour:
   - Xin chao :))
   - Going to get into a fight again today?
   autoProgressLines: 0101010101
+  endDialogueLines: 0000000001
   autProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSounds: {fileID: 0}
   voicePitch: 1
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}

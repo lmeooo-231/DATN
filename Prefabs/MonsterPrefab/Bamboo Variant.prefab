@@ -17,6 +17,10 @@ PrefabInstance:
       value: Bamboo
       objectReference: {fileID: 0}
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: goldReward
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: attackDamage
       value: 3
       objectReference: {fileID: 0}

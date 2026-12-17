@@ -25,6 +25,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
+      propertyPath: goldReward
+      value: 555
+      objectReference: {fileID: 0}
+    - target: {fileID: -2601543499165049800, guid: eedeea312e792cd4f8211afa8fa687a0, type: 3}
       propertyPath: attackDamage
       value: 33
       objectReference: {fileID: 0}

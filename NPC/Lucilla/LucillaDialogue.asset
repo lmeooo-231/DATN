@@ -18,7 +18,12 @@ MonoBehaviour:
   - "Clemis, make sure to get some rest. Don\u2019t spend all your time just training
     like that."
   autoProgressLines: 01
+  endDialogueLines: 01
   autProgressDelay: 1.5
   typingSpeed: 0.05
   voiceSounds: {fileID: 0}
   voicePitch: 1
+  choices: []
+  questInProgressIndex: 0
+  questCompletedIndex: 0
+  quest: {fileID: 0}
